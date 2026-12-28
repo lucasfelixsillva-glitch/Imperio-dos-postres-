@@ -12,12 +12,21 @@
     document.getElementById('revenue').textContent=fmt(price*qty);
     document.getElementById('margin').textContent=fmt(price*qty-cost);
   }
-  fields.forEach(field => field.addEventListener('input',calculate));
-  calculate();
-  // Native hash links keep campaign query parameters; only one link exits to checkout.
+  if(fields.every(Boolean)) {
+    fields.forEach(field => field.addEventListener('input',calculate));
+    calculate();
+  }
+  // Keep native hash navigation and all query parameters. Also move keyboard focus
+  // to the offer after the actual jump without starting a second scroll animation.
   document.querySelectorAll('[data-offer-link]').forEach(link=>link.addEventListener('click',()=>{
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      requestAnimationFrame(()=>document.getElementById('oferta').focus({preventScroll:true}));
-    }
+    requestAnimationFrame(()=>document.getElementById('oferta')?.focus({preventScroll:true}));
   }));
+  // A privacy banner must not hide a focused link behind its fixed position.
+  const consent = document.getElementById('marketing-consent');
+  const root = document.documentElement;
+  if(consent && root.style && typeof ResizeObserver !== 'undefined'){
+    const update = () => root.style.setProperty('--consent-space', consent.hidden?'0px':(Math.ceil(consent.getBoundingClientRect().height)+24)+'px');
+    new ResizeObserver(update).observe(consent);
+    update();
+  }
 })();
