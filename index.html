@@ -13,6 +13,40 @@
   <script src="config.js" defer></script>
   <script src="app.js" defer></script>
   <script src="meta-tracking.js" defer></script>
+  <script>
+    // Cookieless aggregate traffic; do not send campaign IDs or query parameters.
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    (function () {
+      var disabled = false;
+      try { disabled = localStorage.getItem('imperio-analytics-optout') === '1'; } catch (_) {}
+      var privacySignal = navigator.globalPrivacyControl === true || navigator.doNotTrack === '1';
+      window.va('beforeSend', function (event) {
+        if (disabled || privacySignal) return null;
+        try {
+          var url = new URL(event.url);
+          if (url.hostname !== 'www.imperiodospostres.online' && url.hostname !== 'imperiodospostres.online') return null;
+          url.search = '';
+          url.hash = '';
+          return Object.assign({}, event, { url: url.toString() });
+        } catch (_) { return null; }
+      });
+      document.addEventListener('DOMContentLoaded', function () {
+        var button = document.getElementById('analytics-preferences');
+        if (!button || privacySignal) return;
+        function render() {
+          button.textContent = disabled ? 'Activar estadísticas de visitas' : 'Desactivar estadísticas de visitas';
+        }
+        button.addEventListener('click', function () {
+          disabled = !disabled;
+          try { localStorage.setItem('imperio-analytics-optout', disabled ? '1' : '0'); } catch (_) {}
+          render();
+        });
+        render();
+        button.hidden = false;
+      });
+    })();
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <header class="header"><div class="wrap header-inner"><a class="brand" href="#inicio" aria-label="Imperio de Postres, inicio"><span class="brandmark">I<span>♥</span>P</span><span>imperio<br><strong>de postres</strong></span></a></div></header>
@@ -138,10 +172,10 @@
     </div>
   </section>
 </main>
-<footer class="footer"><div class="wrap"><div class="brand"><span class="brandmark">I<span>♥</span>P</span><span>imperio<br><strong>de postres</strong></span></div><p>© Imperio de Postres. Material educativo. Imágenes ilustrativas.</p><button type="button" class="marketing-preferences" id="marketing-preferences" hidden>Preferencias de privacidad</button></div></footer>
+<footer class="footer"><div class="wrap"><div class="brand"><span class="brandmark">I<span>♥</span>P</span><span>imperio<br><strong>de postres</strong></span></div><p>© Imperio de Postres. Material educativo. Imágenes ilustrativas.</p><p>Estadísticas agregadas de visitas con Vercel Web Analytics, sin cookies de seguimiento.</p><button type="button" class="marketing-preferences" id="marketing-preferences" hidden>Preferencias de privacidad</button><button type="button" class="marketing-preferences" id="analytics-preferences" hidden>Desactivar estadísticas de visitas</button></div></footer>
 
 <aside class="marketing-consent" id="marketing-consent" role="region" aria-label="Preferencias de privacidad" hidden>
-  <div><strong>Tu privacidad</strong><p>Con tu permiso, usamos el Pixel de Meta para medir visitas, navegación y publicidad. Puedes rechazarlo y comprar igualmente.</p></div>
+  <div><strong>Tu privacidad</strong><p>Con tu permiso, usamos el Pixel de Meta para medir visitas, navegación y publicidad. Puedes rechazarlo y comprar igualmente. Las estadísticas agregadas de Vercel no usan cookies de seguimiento y puedes desactivarlas en el pie de página.</p></div>
   <div class="marketing-consent-actions"><button type="button" data-consent-reject>Rechazar</button><button type="button" data-consent-accept>Aceptar</button></div>
 </aside>
 </body>
