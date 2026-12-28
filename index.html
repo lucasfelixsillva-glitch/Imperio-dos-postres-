@@ -6,6 +6,8 @@
   <title>Imperio de Postres | 150 recetas, costos y ventas</title>
   <meta name="description" content="Aprende a preparar 150 recetas, calcular costos y presentar tu menú de postres para vender desde casa. Curso digital en español.">
   <meta name="theme-color" content="#fff8f0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="https://www.imperiodospostres.online/">
   <link rel="preload" as="image" href="assets/hero.webp" fetchpriority="high">
   <link rel="stylesheet" href="style.css">
   <script src="config.js" defer></script>
@@ -103,7 +105,7 @@
   <section class="section offer-section" id="oferta" tabindex="-1">
     <div class="wrap">
       <div class="section-head"><p class="eyebrow">DA EL PRIMER PASO</p><h2>Tu método completo, <em>en un solo acceso.</em></h2></div>
-      <div class="offer-card" data-offer-visible>
+      <div class="offer-card">
         <div class="offer-visual" aria-label="Representación visual del método Imperio de Postres">
           <div class="book back"><img src="assets/brownie.webp" alt="" width="418" height="418" loading="lazy" decoding="async"><span>RECETAS · COSTOS · VENTAS</span></div>
           <div class="book front"><div class="book-name"><small>EL MÉTODO</small><strong>Imperio<br>de Postres</strong><span>150 RECETAS COMERCIALES</span></div><img src="assets/vasitos.webp" alt="" width="418" height="418" loading="lazy" decoding="async"><div class="book-footer">Aprende · Prepara · Vende</div></div>
@@ -115,10 +117,10 @@
           <ul class="checks">
             <li>150 recetas comerciales paso a paso.</li><li>Guía de técnicas y conservación.</li><li>Calculadora, catálogo y guía de WhatsApp.</li><li>Acceso digital en Cakto Members.</li>
           </ul>
-          <div class="price-block"><span>Pago único · sin suscripción</span><strong><small>US$</small> 14,90</strong><p>El importe final puede incluir impuestos, cargos de la plataforma o recargos por cuotas según tu país y forma de pago.</p></div>
-          <a class="buy offer-cta" id="buy" data-compra href="https://pay.cakto.com.br/38wwpi2_1538591">Quiero mi acceso completo <span aria-hidden="true">→</span></a>
+          <div class="price-block" data-offer-visible><span>Precio base · pago único, sin suscripción</span><strong><small>US$</small> 14,90</strong><p id="price-note">En el checkout podrás ver el importe en la moneda disponible para tu país, incluidos los impuestos y cargos que correspondan, antes de pagar.</p></div>
+          <a class="buy offer-cta" id="buy" data-compra aria-describedby="price-note checkout-note" href="https://pay.cakto.com.br/38wwpi2_1538591">Quiero mi acceso completo <span aria-hidden="true">→</span></a>
           <p class="trust"><span>✓ Pago seguro con Cakto</span><span>✓ Acceso tras confirmar el pago</span></p>
-          <p class="checkout-note">Consulta el total y los métodos disponibles antes de confirmar. Los productos adicionales del checkout son opcionales.</p>
+          <p class="checkout-note" id="checkout-note">Revisa los métodos de pago disponibles y el total antes de confirmar. Las compras adicionales son opcionales y las cuotas pueden generar recargos.</p>
         </div>
       </div>
     </div>
